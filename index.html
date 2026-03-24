@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(to bottom, #ffc0cb, #ffe4e1);
+  text-align: center;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* PAGES */
+.page {
+  display: none;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+.active { display: block; }
+
+/* BUTTON */
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  background: #ff69b4;
+  color: white;
+  cursor: pointer;
+}
+
+/* HEARTS BACKGROUND */
+.hearts::before {
+  content: "💗 💖 💕 💘 💓";
+  position: fixed;
+  width: 100%;
+  animation: floatHearts 10s linear infinite;
+  opacity: 0.3;
+  font-size: 20px;
+}
+@keyframes floatHearts {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* WALL */
+.wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+.note {
+  width: 150px;
+  height: 150px;
+  background: #fff0f5;
+  color: #ff1493;
+  padding: 15px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transform: rotate(-3deg);
+}
+.note:hover {
+  transform: scale(1.1);
+}
+
+/* ENVELOPE */
+.envelope {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(255,192,203,0.95);
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.letter {
+  background:white;
+  color:#ff1493;
+  padding:20px;
+  border-radius:15px;
+  width:80%;
+  max-width:300px;
+}
+
+/* POLAROID */
+.polaroid {
+  background:white;
+  padding:15px;
+  width:220px;
+  margin:auto;
+  border-radius:10px;
+  transform:rotate(-5deg);
+}
+.polaroid img {
+  width:100%;
+  border-radius: 10px;
+}
+.polaroid p {
+  color:#ff1493;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="blue.mp3" type="audio/mpeg">
+</audio>
+<button onclick="toggleMusic()">Play Our Song 🎶</button>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Happy One Year to Us, Love 💖</h1>
+  <h2 id="days"></h2>
+  <button onclick="checkLove()">Tap to Read Me</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>For You 💌</h1>
+  <p>WRITE YOUR LOVE LETTER HERE...</p>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>A Little Something For You 💭</h1>
+
+  <div class="wall">
+    <div class="note" onclick="openModal('sad')">💔<br>Sad</div>
+    <div class="note" onclick="openModal('angry')">😡<br>Angry</div>
+    <div class="note" onclick="openModal('demotivated')">😔<br>Demotivated</div>
+    <div class="note" onclick="openModal('lonely')">🥺<br>Lonely</div>
+    <div class="note" onclick="openModal('tired')">😴<br>Tired</div>
+  </div>
+
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>Our Favorite Memory 📸</h1>
+
+  <div class="polaroid">
+    <img src="photo.jpg">
+    <p>Write your memory here...</p>
+  </div>
+
+  <button onclick="prevPage()">Back</button>
+</div>
+
+<!-- ENVELOPE -->
+<div class="envelope" id="envelope">
+  <div class="letter" id="letterText"></div>
+  <button onclick="closeEnvelope()">Close 💕</button>
+</div>
+
+<script>
+// NAVIGATION
+let currentPage = 1;
+function showPage(num){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+num).classList.add("active");
+}
+function nextPage(){ currentPage++; showPage(currentPage); }
+function prevPage(){ currentPage--; showPage(currentPage); }
+
+// DAYS COUNTER
+const startDate = new Date("2025-03-24"); // change if needed
+const today = new Date();
+const days = Math.floor((today - startDate)/(1000*60*60*24));
+document.getElementById("days").innerText = days + " days together 💕";
+
+// MUSIC
+const music = document.getElementById("music");
+function toggleMusic(){
+  if(music.paused){ music.play(); } else { music.pause(); }
+}
+
+// autoplay on first click anywhere
+document.addEventListener("click", function() {
+  music.play();
+}, { once: true });
+
+// SECRET ENTRY
+function checkLove(){
+  let ans = prompt("Who do you love the most? 💖");
+  if(ans && ans.toLowerCase().includes("you")){
+    nextPage();
+  } else {
+    alert("Wrong answer 😤 try again hehe");
+  }
+}
+
+// LETTERS
+function openModal(type){
+  const text = {
+    sad: "Hey love… I know things feel heavy right now, but I’m always here 💖",
+    angry: "Breathe baby… I’m always on your side 🤍",
+    demotivated: "You’ve come so far… I believe in you 💫",
+    lonely: "You’re never alone… I’m always with you 🥺💞",
+    tired: "Rest love… you deserve peace 😴💗"
+  };
+  document.getElementById("letterText").innerText = text[type];
+  document.getElementById("envelope").style.display="flex";
+}
+function closeEnvelope(){
+  document.getElementById("envelope").style.display="none";
+}
+</script>
+
+</body>
+</html>
